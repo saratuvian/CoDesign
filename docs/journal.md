@@ -1,5 +1,9 @@
 # CoDesign – Project Journal
 
+This journal documents the major development milestones, engineering decisions, challenges, and progress throughout the CoDesign project.
+
+Entries are presented chronologically and reflect the project's evolution from the initial proof of concept to the final MVP implementation.
+
 ## 2026-01-22 (Bi-weekly update)
 
 ### Goals for this period
@@ -78,3 +82,104 @@
 - Maintain continuous updates:
   - Git commits after each milestone.
   - Journal update every two weeks with progress, issues, and next steps.
+
+---
+
+# 2026-07-02 (Bi-weekly update)
+
+## Goals for this period
+
+- Complete the core CoDesign architecture using Firebase as the primary data source.
+- Replace mock-based functionality with persistent Firestore storage.
+- Implement the AI Assistant MVP.
+- Establish a provider-independent LLM architecture.
+- Improve overall project stability and prepare the system for final submission.
+
+## Work completed
+
+### Firebase Integration
+
+- Migrated the project from mock data to Cloud Firestore.
+- Implemented repositories and service layers for project entities.
+- Added persistent storage for:
+  - Projects
+  - Clients
+  - Meetings
+  - Decisions
+  - Budget
+  - Expenses
+  - Files
+  - Visualizations
+  - Notifications
+  - Activities
+
+### Assistant
+
+- Implemented a Tool-First Hybrid Assistant architecture.
+- Added deterministic backend tools for supported project operations.
+- Implemented an Assistant Orchestrator responsible for request routing.
+- Integrated an LLM fallback for unsupported or general questions.
+- Replaced the initial Gemini implementation with a provider-based architecture using Groq.
+- Implemented Assistant conversation persistence in Cloud Firestore.
+- Isolated conversations per authenticated user and project.
+
+### Architecture
+
+- Adopted Repository → Service → API → Frontend architecture throughout the project.
+- Maintained Firestore as the single source of truth.
+- Introduced provider abstraction for future LLM replacement without architectural changes.
+
+### User Interface
+
+- Completed the primary Project Workspace modules.
+- Integrated:
+  - Files
+  - Meetings
+  - Decisions
+  - Budget
+  - Visualizations
+  - Assistant
+
+## Issues encountered and resolutions
+
+- Gemini API billing limitations prevented reliable development.
+  Resolved by migrating to a provider abstraction and integrating the Groq API.
+
+- Assistant conversations were initially stored only in frontend state.
+  Resolved by implementing persistent storage in Cloud Firestore.
+
+- Maintaining separation between deterministic tools and LLM responses required architectural restructuring.
+  Resolved by introducing an Assistant Orchestrator with Tool-First routing.
+
+## Key engineering decisions
+
+- Business operations remain deterministic and execute through existing backend services.
+- The LLM is used only when deterministic processing is not applicable.
+- The Assistant never bypasses the Service Layer.
+- Conversation history is private per authenticated user and project.
+- Firestore remains the authoritative source of project data.
+- The LLM provider is isolated behind a provider abstraction, enabling future replacement without modifying Assistant logic.
+
+## Current system status
+
+Completed:
+
+- Firebase integration
+- APS Viewer integration
+- Authentication
+- Project management
+- Files
+- Meetings
+- Decisions
+- Budget
+- Visualizations
+- AI Assistant MVP
+- Assistant conversation persistence
+
+## Plan for next period
+
+- Extend the Assistant with deeper integration into Firebase project data and backend tools.
+- Add APS metadata querying capabilities.
+- Support document and project resource analysis.
+- Explore MCP-based integrations with external services.
+- Perform final UI/UX refinements and complete project documentation.

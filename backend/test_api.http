@@ -15,3 +15,18 @@ POST http://127.0.0.1:5000/api/oss/upload-sample
 
 ### Get signed download URL
 GET http://127.0.0.1:5000/api/oss/download-sample
+
+###
+
+### Get urn
+GET http://127.0.0.1:5000/api/oss/sample-urn
+
+###
+
+### 
+POST http://127.0.0.1:5000/api/viewer/translate-sample
+
+###
+
+### 
+GET http://127.0.0.1:5000/api/viewer/manifest-sample
