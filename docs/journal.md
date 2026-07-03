@@ -1,4 +1,4 @@
-# CoDesign – Project Journal
+# CoDesign - Project Journal
 
 This journal documents the major development milestones, engineering decisions, challenges, and progress throughout the CoDesign project.
 
