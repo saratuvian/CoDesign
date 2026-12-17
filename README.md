@@ -17,7 +17,7 @@ CoDesign enables project management, client collaboration, document sharing, bud
 
 Watch the complete project demonstration:
 
-**[▶ Watch the Demo]([https://youtu.be/aIB9oZINQ08])**
+**[▶ Watch the Demo](https://youtu.be/aIB9oZINQ08)**
 
 ---
 
